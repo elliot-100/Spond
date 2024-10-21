@@ -953,7 +953,7 @@ class Spond(_SpondBase):
             raise ValueError(f"These keys can't be updated: {unknown_keys}")
 
         event = await self._get_entity(self._EVENT, uid)
-        url = f"{self.api_url}sponds/{uid}"
+        url = self._event_url(uid)
 
         base_event = self._EVENT_TEMPLATE.copy()
         for key in base_event:
@@ -999,7 +999,7 @@ class Spond(_SpondBase):
         ValueError
             Raised when the request to the API fails.
         """
-        url = f"{self.api_url}sponds/{uid}/export"
+        url = f"{self._event_url(uid)}export"
         async with self.clientsession.get(url, headers=self.auth_headers) as r:
             if not r.ok:
                 error_details = await r.text()
@@ -1122,7 +1122,7 @@ class Spond(_SpondBase):
             The event's `responses` object with the updated id lists
             (`acceptedIds`, `declinedIds`, `unansweredIds`, etc.).
         """
-        url = f"{self.api_url}sponds/{uid}/responses/{user}"
+        url = f"{self._event_url(uid)}responses/{user}"
         async with self.clientsession.put(
             url, headers=self.auth_headers, json=payload
         ) as r:
@@ -1270,3 +1270,7 @@ class Spond(_SpondBase):
                     f"Request failed with status {r.status}: {error_details}"
                 )
             return await r.read()
+
+    def _event_url(self, uid: str) -> str:
+        """Returns URL of the event."""
+        return f"{self.api_url}sponds/{uid}/"
