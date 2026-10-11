@@ -138,7 +138,7 @@ class Spond(_SpondBase):
             challenge_channel=challenge_channel,
         )
         self._chat_url: str | None = None
-        self._auth: str | None = None
+        self._auth = ""
         self.groups: list[JSONDict] | None = None
         self.events: list[JSONDict] | None = None
         self.posts: list[JSONDict] | None = None
